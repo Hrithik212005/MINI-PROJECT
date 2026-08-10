@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movie_recomendation_system</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Condensed:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+    <style>
+        body {
+            margin:0;
+            padding:0;
+            background: url("/static/Image1.jpg") no-repeat center center fixed;
+            background-size: cover;
+            color: rgb(238, 221, 221);
+            font-family: 'Roboto Condensed', sans-serif;
+        }
+        h1, h2 {
+            text-shadow: 0 0 15px yellow;
+        }
+        .section-title {
+            font-size: 26px;
+            color: #00eaff;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px #00eaff;
+        }
+        .yellow-title {
+            font-size: 26px;
+            color: yellow;
+            text-shadow: 0 0 10px yellow;
+        }
+        .box {
+            height: 380px;
+            overflow-y: auto;
+            padding: 15px;
+            background: rgba(0,0,0,0.6);
+            border-radius: 10px;
+        }
+        .btn-custom {
+            width: 220px;
+            margin: 15px auto;
+            padding: 12px;
+            background: #007bff;
+            border-radius: 25px;
+            border: none;
+            font-size: 18px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .btn-custom:hover {
+            opacity: 0.8;
+        }
+        .logout-btn {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            padding: 10px 20px;
+            background: #007bff;
+            border-radius: 25px;
+            color: white;
+            font-weight: bold;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- LOGOUT BUTTON -->
+    <a href="/logout" class="logout-btn">Logout</a>
+
+    <br><br>
+    <center>
+        <h1>Recommend a movie</h1>
+        <h2>Welcome {{session['user']}}</h2>
+    </center>
+
+    <div class="container mt-5">
+        <div class="row">
+
+            <!-- LEFT COLUMN : USER TOP RATED -->
+            <div class="col-md-4">
+                <h3 class="section-title">Your Top Rated Movies</h3>
+                <div class="box">
+                    {% for m in top_movies %}
+                        <p>{{m}}</p>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- CENTER COLUMN : RECOMMENDED MOVIES -->
+            <div class="col-md-4 text-center">
+                <h3 class="yellow-title">Recommended Movies</h3>
+                <div class="box">
+                    {% for m in recommended %}
+                        <p>{{m}}</p>
+                    {% endfor %}
+                </div>
+
+                <!-- Buttons -->
+                <a href="/recommend_page"><button class="btn-custom">Recommend Movies</button></a>
+                <a href="/rate_page"><button class="btn-custom">Rate New Movie</button></a>
+            </div>
+            
+            <!-- RIGHT COLUMN : NEW RELEASES -->
+            <div class="col-md-4">
+                <h3 class="yellow-title">New Released Movies</h3>
+                <div class="box">
+                    {% for movie in new_releases %}
+                     <li>{{ movie }}</li>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="footer" style="text-align: right; position: fixed; bottom: 0; right: 0; padding: 10px; color: #fa0410;">
+    Made with ❤️ by R HRITHIK
+</div>
+
+
+        </div>
+    </div>
+{% if accuracies %}
+<h3>Recommendation Accuracy Metrics</h3>
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Model</th>
+        <th>Precision@10</th>
+        <th>Recall@10</th>
+        <th>F1-Score</th>
+    </tr>
+    <tr>
+        <td>Content-Based</td>
+        <td>{{ (accuracies.content.precision*100) | round(3) }}</td>
+        <td>{{ (accuracies.content.recall*100) | round(3) }}</td>
+        <td>{{ (accuracies.content.f1*100) | round(3) }}</td>
+    </tr>
+    <tr>
+        <td>Collaborative</td>
+        <td>{{ (accuracies.collaborative.precision*100) | round(3) }}</td>
+        <td>{{ (accuracies.collaborative.recall*100) | round(3) }}</td>
+        <td>{{ (accuracies.collaborative.f1*100) | round(3) }}</td>
+    </tr>
+    <tr>
+        <td>Hybrid</td>
+        <td>{{ (accuracies.hybrid.precision*100) | round(3) }}</td>
+        <td>{{ (accuracies.hybrid.recall*100) | round(3) }}</td>
+        <td>{{ (accuracies.hybrid.f1*100) | round(3) }}</td>
+    </tr>
+   
+</table>
+{% endif %}
+    
+</body>
+</html>

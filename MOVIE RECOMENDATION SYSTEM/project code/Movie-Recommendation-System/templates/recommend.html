@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>{{ title }}  Movie_recomendation_system</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+
+  <link href="https://fonts.googleapis.com/css?family=Roboto+Condensed:300,400,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    /* small helpers to integrate with your css */
+    #details { color: white; }
+    .poster { border-radius: 16px; }
+    .movie-card h3 { color: #fff; }
+  </style>
+</head>
+<body id="content">
+
+  <div class="container mt-3">
+    <center>
+      <h2 id="name">{{ title | replace("ಕೆ.ಜಿ.ಎಫ್", "KGF") | capitalize }}</h2>
+    </center>
+
+    <div id="mycontent" class="mt-4">
+      <div id="mcontent" class="d-flex flex-wrap">
+        <div class="poster-lg mr-4">
+          <img class="poster" height="400" width="250" src="{{ poster }}" alt="Poster">
+        </div>
+
+        <div id="details">
+          <h6><span class="label-text">TITLE:</span> <span class="value-text">{{ title }}</span></h6>
+          <h6 style="max-width:85%"><span class="label-text">OVERVIEW:</span><br><span class="value-text">{{ overview }}</span></h6>
+          <h6><span class="label-text">RATING:</span> <span class="value-text">{{ vote_average }}/10 ({{ vote_count }} votes)</span></h6>
+          <h6><span class="label-text">GENRE:</span> <span class="value-text">{{ genres }}</span></h6>
+          <h6><span class="label-text">RELEASE DATE:</span> <span class="value-text">{{ release_date }}</span></h6>
+          <h6><span class="label-text">RUNTIME:</span> <span class="value-text">{{ runtime }}</span></h6>
+          <h6><span class="label-text">STATUS:</span>
+            {% if status == "Released" %}
+              <span class="status-released">✅ {{ status }}</span>
+            {% else %}
+              <span class="status-unreleased">🚧 {{ status }}</span>
+            {% endif %}
+          </h6>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reviews -->
+    {% if reviews %}
+    <div class="mt-4">
+      <h3 style="color:white">User Reviews</h3>
+      <table class="table table-bordered" style="color:white; background: rgba(0,0,0,0.5);">
+        <thead>
+          <tr><th>Comment</th><th>Sentiment</th></tr>
+        </thead>
+        <tbody>
+          {% for review, status in reviews.items() %}
+          <tr style="background: rgba(233,9,20,0.12)">
+            <td>{{ review }}</td>
+            <td class="text-center">{{ status }} {% if status == 'Good' %}🙂{% else %}☹️{% endif %}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+
+    <!-- Recommendation Cards -->
+    <div class="recommendations mt-4">
+      {% for r in recommendations %}
+      <div class="movie-card">
+        <div class="rank-badge">{{ r.rank }}</div>
+        <img src="{{ r.poster }}" alt="{{ r.title }}">
+        <h3>{{ r.title }}</h3>
+        <p><b>Rating:</b> {{ r.rating }}</p>
+        <p>{{ r.overview[:150] }}...</p>
+      </div>
+      {% endfor %}
+    </div>
+
+  </div>
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign Up | Movie Recommendation</title>
+    <style>
+        body {
+            background-color: #1c1c1c;
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        form {
+            background-color: #2e2e2e;
+            padding: 40px;
+            border-radius: 10px;
+            width: 320px;
+            box-shadow: 0 0 10px rgba(255,255,255,0.2);
+        }
+        input[type=text], input[type=password] {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 5px;
+        }
+        input[type=submit] {
+            background-color: #00aaff;
+            color: white;
+            border: none;
+            padding: 10px;
+            width: 100%;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        input[type=submit]:hover {
+            background-color: #0099e6;
+        }
+        a {
+            color: #ff4b2b;
+            text-decoration: none;
+        }
+        h2 { text-align: center; }
+    </style>
+</head>
+<body>
+    <form method="POST">
+        <h2>Create Account</h2>
+        <label>Username:</label>
+        <input type="text" name="username" required>
+        <label>Password:</label>
+        <input type="password" name="password" required>
+        <input type="submit" value="Sign Up">
+        <p style="text-align:center;">Already have an account? 
+            <a href="{{ url_for('login') }}">Login</a>
+        </p>
+    </form>
+</body>
+</html>
